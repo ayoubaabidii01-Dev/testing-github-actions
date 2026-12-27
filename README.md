@@ -1,21 +1,23 @@
-# Dumb Java App
+# java-app
 
-A tiny zero-dependency Java app built for testing CI pipelines (like GitHub Actions).
+A tiny Java app set up with Gradle and JUnit 5 for testing GitHub Actions CI.
 
-## Commands
+## Commands (with Gradle installed)
 
-Compile:
+Build and run tests:
 ```bash
-javac -d out src/App.java src/AppTest.java
+gradle build
 ```
 
 Run the app:
 ```bash
-java -cp out App
-java -cp out App Alex friday
+gradle run
+gradle run --args="Alex friday"
 ```
 
-Run the tests (exits with code `1` if any test fails):
+Run only tests:
 ```bash
-java -cp out AppTest
+gradle test
 ```
+
+*(Note: This project uses `gradle-version: '8.12.1'` directly in `.github/workflows/gradle.yml` rather than a committed Gradle Wrapper. If you install Gradle locally later, run `gradle wrapper` to add `gradlew`.)*
